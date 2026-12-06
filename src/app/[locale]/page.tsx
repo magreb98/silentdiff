@@ -82,7 +82,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header className="site-header">
+      <header className="site-header home-header">
         <div className="container header-inner">
           <Link href={`/${locale}`} className="brand">
             <RadarLogo />
@@ -130,6 +130,57 @@ export default async function LocalizedHomePage({ params }: PageProps) {
               </>
             )}
           </div>
+          <details className="mobile-navigation">
+            <summary aria-label={locale === "fr" ? "Menu de navigation" : "Navigation menu"}>
+              <svg className="menu-open-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <svg className="menu-close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </summary>
+            <div className="mobile-navigation-panel">
+          <nav className="nav-links" aria-label="Primary">
+            <Link href={`/${locale}/companies`}>{msg.nav.explore}</Link>
+            <Link href={`/${locale}#how-it-works`}>{msg.nav.howItWorks}</Link>
+            <Link href={`/${locale}/docs`}>{msg.nav.docs}</Link>
+            <a
+              href="https://github.com/MENGUEDAVIS/silentdiff"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {msg.nav.github}
+            </a>
+          </nav>
+          <div className="header-actions">
+            <Link href={`/${otherLocale}`} className="btn-pill btn-outline mono">
+              {otherLocale.toUpperCase()}
+            </Link>
+            <ThemeToggle locale={locale} />
+            {session ? (
+              <Link
+                href={session.role === "instance_admin" ? `/${locale}/admin` : `/${locale}/app`}
+                className="btn-pill btn-accent"
+              >
+                {session.role === "instance_admin"
+                  ? "Control Center →"
+                  : locale === "fr"
+                    ? "Tableau de bord →"
+                    : "Dashboard →"}
+              </Link>
+            ) : (
+              <>
+                <Link href={`/${locale}/login`} className="btn-pill btn-outline">
+                  {msg.nav.login}
+                </Link>
+                <Link href={`/${locale}/login`} className="btn-pill btn-ink">
+                  {msg.nav.startFree}
+                </Link>
+              </>
+            )}
+          </div>
+            </div>
+          </details>
         </div>
       </header>
 
